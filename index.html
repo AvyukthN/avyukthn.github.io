@@ -60,13 +60,10 @@
   h1{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0}
   .tag{font-family:var(--mono);font-size:13px;color:var(--soft);margin:12px 0 0;display:flex;align-items:center;gap:10px}
   .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  .email{font-family:var(--mono);font-size:13px;margin:6px 0 0}
-  .email button,.email a{
-    font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;
-    text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);text-underline-offset:3px;
-  }
-  .email button:hover,.email a:hover{text-decoration-color:currentColor}
+  .email{font-family:var(--mono);font-size:13px;color:var(--soft);margin:6px 0 0}
+  .email span{color:var(--accent)}
   .bio{color:var(--soft);font-size:17px;margin:28px 0 0;max-width:34em}
+  .bio.now{margin-top:10px}
   .bio b{color:var(--ink);font-weight:500}
   .links{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
   .links a{
@@ -120,6 +117,7 @@
     main{padding-top:72px}
     h1{font-size:32px}
     .intro{gap:16px}
+    .email{font-size:11px;letter-spacing:-.03em}
     .avatar{width:68px;height:68px}
     .pub{margin:0 0 8px;padding:18px 0;border-radius:0}
     .pub:hover{background:none;border-color:transparent}
@@ -141,10 +139,11 @@
       <div>
         <h1 class="rise" style="--i:0">Avyukth Nilajagi</h1>
         <p class="tag rise" style="--i:1">Computer Science @ Pitt</p>
-        <p class="email rise" style="--i:2"><button type="button" id="email">Show email</button><noscript>(needs JavaScript)</noscript></p>
+        <p class="email rise" style="--i:2">avyukthnilajagi <span>[at]</span> gmail <span>[dot]</span> com</p>
       </div>
     </div>
     <p class="bio rise" style="--i:2">Interested in <b>AI safety</b> and <b>neuroscience</b>.</p>
+    <p class="bio now rise" style="--i:2">Focused on unintended generalization in post-training, CoT monitorability, and behavioral evaluations.</p>
     <ul class="links rise" style="--i:3">
       <li><a href="https://www.lesswrong.com/users/avyukth-nilajagi" aria-label="LessWrong" title="LessWrong"><svg viewBox="0 0 400 400" aria-hidden="true"><path fill-rule="evenodd" d="M200 8 238 162 392 200 238 238 200 392 162 238 8 200 162 162ZM200 65V200L230 170ZM335 200H200L230 230ZM200 335V200L170 230ZM65 200H200L170 170ZM312 88 232 133 240 160 267 168ZM283 117 246 139 250 150 261 154ZM88 88 168 133 160 160 133 168ZM117 117 154 139 150 150 139 154ZM88 312 168 267 160 240 133 232ZM117 283 154 261 150 250 139 246ZM312 312 232 267 240 240 267 232ZM283 283 246 261 250 250 261 246Z"/></svg></a></li>
       <li><a href="https://github.com/AvyukthN" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
@@ -209,20 +208,6 @@
   </footer>
 
 </main>
-
-<script>
-  // The address is stored scrambled and only put together on click, so it never appears in the page source.
-  document.getElementById("email").addEventListener("click", function () {
-    var plain = ["pdWYqFGbp5Ga0tWd5ZXY", "t92YuwWah12Z"].map(function (p) {
-      return atob(p.split("").reverse().join(""));
-    }).join(String.fromCharCode(64));
-    var link = document.createElement("a");
-    link.href = "mailto:" + plain;
-    link.textContent = plain;
-    this.replaceWith(link);
-    link.focus();
-  });
-</script>
 
 </body>
 </html>
