@@ -5,30 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Avyukth Nilajagi</title>
 <meta name="description" content="Avyukth Nilajagi — Computer Science @ University of Pittsburgh. AI safety research." />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#f6f2e9;
-    --panel:#fbf8f1;
-    --ink:#1d1b17;
-    --soft:#54504a;
-    --muted:#958f84;
-    --rule:#e3ddd0;
-    --accent:#8f2d1f;
-    --accent-ink:#fbf8f1;
-    --grain:.045;
+    --bg:#fcf8f2;
+    --panel:#fffdf9;
+    --ink:#2a2119;
+    --soft:#5c5046;
+    --muted:#9a8c7e;
+    --rule:#ecdfd0;
+    --accent:#b0532a;
+    --accent-soft:#f6e6d8;
+    --accent-ink:#fffdf9;
+    --grain:.035;
     --serif:"Newsreader",Georgia,"Times New Roman",serif;
     --sans:"Geist",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
     --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{
-      --bg:#1a1815;--panel:#211f1b;--ink:#ece6da;--soft:#b3ab9d;--muted:#7a7368;
-      --rule:#2e2b26;--accent:#e08a6f;--accent-ink:#1a1815;--grain:.05;
-    }
   }
 
   *{box-sizing:border-box}
@@ -56,18 +51,32 @@
   @keyframes rise{to{opacity:1;transform:none}}
 
   /* ---------- header ---------- */
+  .intro{display:flex;align-items:center;gap:22px}
+  .avatar{
+    width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;
+    border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--accent),0 8px 20px -10px rgba(120,60,20,.35);
+    background:var(--accent-soft);
+  }
   h1{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0}
   .tag{font-family:var(--mono);font-size:13px;color:var(--soft);margin:12px 0 0;display:flex;align-items:center;gap:10px}
   .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .email{font-family:var(--mono);font-size:13px;margin:6px 0 0}
+  .email button,.email a{
+    font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;
+    text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);text-underline-offset:3px;
+  }
+  .email button:hover,.email a:hover{text-decoration-color:currentColor}
   .bio{color:var(--soft);font-size:17px;margin:28px 0 0;max-width:34em}
   .bio b{color:var(--ink);font-weight:500}
   .links{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
   .links a{
-    display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--soft);
-    border:1px solid var(--rule);border-radius:999px;padding:6px 12px;
+    display:grid;place-items:center;width:42px;height:42px;color:var(--soft);
+    border:1px solid var(--rule);border-radius:50%;
     transition:color .2s,border-color .2s,background-color .2s;
   }
-  .links a:hover{color:var(--ink);border-color:var(--muted);background:var(--panel)}
+  .links svg{width:19px;height:19px;fill:currentColor}
+  .links li:first-child svg{width:25px;height:25px}
+  .links a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 
   /* ---------- sections ---------- */
   h2{
@@ -110,6 +119,8 @@
   @media (max-width:560px){
     main{padding-top:72px}
     h1{font-size:32px}
+    .intro{gap:16px}
+    .avatar{width:68px;height:68px}
     .pub{margin:0 0 8px;padding:18px 0;border-radius:0}
     .pub:hover{background:none;border-color:transparent}
     .pub .arrow{top:18px;right:0}
@@ -125,13 +136,19 @@
 <main>
 
   <header>
-    <h1 class="rise" style="--i:0">Avyukth Nilajagi</h1>
-    <p class="tag rise" style="--i:1">Computer Science @ Pitt</p>
+    <div class="intro">
+      <img class="avatar rise" style="--i:0" src="images/profile.jpg" alt="Photo of Avyukth Nilajagi" width="88" height="88" />
+      <div>
+        <h1 class="rise" style="--i:0">Avyukth Nilajagi</h1>
+        <p class="tag rise" style="--i:1">Computer Science @ Pitt</p>
+        <p class="email rise" style="--i:2"><button type="button" id="email">Show email</button><noscript>(needs JavaScript)</noscript></p>
+      </div>
+    </div>
     <p class="bio rise" style="--i:2">Interested in <b>AI safety</b> and <b>neuroscience</b>.</p>
     <ul class="links rise" style="--i:3">
-      <li><a href="mailto:avyukthnilajagi@gmail.com">Email ↗</a></li>
-      <li><a href="https://github.com/AvyukthN">GitHub ↗</a></li>
-      <li><a href="https://linkedin.com/in/avyukth-nilajagi">LinkedIn ↗</a></li>
+      <li><a href="https://www.lesswrong.com/users/avyukth-nilajagi" aria-label="LessWrong" title="LessWrong"><svg viewBox="0 0 400 400" aria-hidden="true"><path fill-rule="evenodd" d="M200 8 238 162 392 200 238 238 200 392 162 238 8 200 162 162ZM200 65V200L230 170ZM335 200H200L230 230ZM200 335V200L170 230ZM65 200H200L170 170ZM312 88 232 133 240 160 267 168ZM283 117 246 139 250 150 261 154ZM88 88 168 133 160 160 133 168ZM117 117 154 139 150 150 139 154ZM88 312 168 267 160 240 133 232ZM117 283 154 261 150 250 139 246ZM312 312 232 267 240 240 267 232ZM283 283 246 261 250 250 261 246Z"/></svg></a></li>
+      <li><a href="https://github.com/AvyukthN" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="https://linkedin.com/in/avyukth-nilajagi" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
     </ul>
   </header>
 
@@ -192,6 +209,20 @@
   </footer>
 
 </main>
+
+<script>
+  // The address is stored scrambled and only put together on click, so it never appears in the page source.
+  document.getElementById("email").addEventListener("click", function () {
+    var plain = ["pdWYqFGbp5Ga0tWd5ZXY", "t92YuwWah12Z"].map(function (p) {
+      return atob(p.split("").reverse().join(""));
+    }).join(String.fromCharCode(64));
+    var link = document.createElement("a");
+    link.href = "mailto:" + plain;
+    link.textContent = plain;
+    this.replaceWith(link);
+    link.focus();
+  });
+</script>
 
 </body>
 </html>
